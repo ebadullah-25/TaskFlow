@@ -1,0 +1,566 @@
+
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body */
+body {
+  background: #0f1117;
+  color: #f1f1f5;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* App Layout */
+.app-layout {
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: #171923;
+  border-right: 1px solid #292c3a;
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Brand Section */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 45px;
+}
+
+/* Brand Icon */
+.brand-icon {
+  background: #7655df;
+  color: #ffffff;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+/* Brand Heading */
+.brand h2 {
+  color: #E2E4F0;
+  font-size: 22px;
+}
+
+/* Menu Label */
+.menu-label {
+  color: #85889a;
+  font-size: 11px;
+  margin-bottom: 15px;
+}
+
+/* Sidebar Navigation */
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Navigation Links */
+.nav-link {
+  color: #a7a9b8;
+  text-decoration: none;
+  padding: 13px;
+  border-radius: 9px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* Navigation Icons */
+.nav-icon {
+  font-size: 18px;
+}
+
+/* Hover & Active */
+.nav-link:hover,
+.nav-link.active {
+  background: #30264e;
+  color: #b9a3ff;
+}
+
+/* Sidebar Bottom */
+.sidebar-bottom {
+  margin-top: auto;
+  text-align: center;
+}
+
+/* Add Task Button */
+.add-task-btn {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 9px;
+  background: #7655df;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* Sidebar Footer */
+.sidebar-bottom p {
+  margin-top: 20px;
+  color: #777b8c;
+  font-size: 12px;
+}
+
+/* Main Content */
+.main-content {
+  margin-left: 250px;
+  padding: 45px;
+  min-width: 0;
+}
+
+/* Dashboard Heading */
+.main-content h1 {
+  font-size: 30px;
+  margin-bottom: 12px;
+  color: #E2E4F0;
+}
+
+/* Statistics Cards Container */
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 35px;
+}
+
+/* Individual Card */
+.stat-card {
+  min-width: 0;
+  background: #171923;
+  border: 1px solid #292c3a;
+  border-radius: 12px;
+  padding: 25px;
+}
+
+/* Card Heading */
+.stat-card h3 {
+  color: #999CAD;
+  font-size: 14px;
+  font-weight: normal;
+}
+
+/* Card Number */
+.stat-card h2 {
+  color: #E2E4F0;
+  font-size: 30px;
+  margin-top: 15px;
+}
+
+/* Card Description */
+.stat-card span {
+  display: block;
+  color: #85889a;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+/* Card Accent Colors */
+.stat-card:nth-child(1) {
+  border-top: 3px solid #7655df;
+}
+
+.stat-card:nth-child(2) {
+  border-top: 3px solid #f59e0b;
+}
+
+.stat-card:nth-child(3) {
+  border-top: 3px solid #22c55e;
+}
+
+/* Recent Tasks Section */
+.recent-tasks {
+  margin-top: 35px;
+  background: #171923;
+  border: 1px solid #292c3a;
+  border-radius: 12px;
+  padding: 25px;
+}
+
+.recent-tasks h2 {
+  color: #E2E4F0;
+  font-size: 20px;
+  margin-bottom: 25px;
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid #292c3a;
+}
+
+.task-item h3 {
+  color: #E2E4F0;
+  font-size: 14px;
+}
+
+.task-item p {
+  color: #999CAD;
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+.pending {
+  color: #f59e0b;
+  background: #332a19;
+  padding: 7px 12px;
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+.completed {
+  color: #22c55e;
+  background: #193326;
+  padding: 7px 12px;
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+/* Tablet Responsive */
+@media (max-width: 900px) {
+  .stats-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .main-content {
+    margin-left: 250px;
+    padding: 25px;
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+
+  /* Small Sidebar */
+  .sidebar {
+    width: 70px;
+    padding: 20px 10px;
+  }
+
+  .brand {
+    justify-content: center;
+  }
+
+  .brand h2,
+  .menu-label,
+  .sidebar-bottom p,
+  .add-task-btn {
+    display: none;
+  }
+
+  /* Show all navigation icons */
+  .nav-link {
+    justify-content: center;
+    padding: 15px 5px;
+    font-size: 0;
+  }
+
+  .nav-icon {
+    font-size: 18px;
+  }
+
+  /* Main Content */
+  .main-content {
+    margin-left: 70px;
+    width: calc(100% - 70px);
+    padding: 20px 12px;
+  }
+
+  .main-content h1 {
+    font-size: 24px;
+  }
+
+  /* Stack Cards Vertically */
+  .stats-container {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .stat-card {
+    width: 100%;
+  }
+
+  /* Recent Tasks */
+  .recent-tasks {
+    padding: 15px;
+  }
+
+  .task-item {
+    gap: 10px;
+  }
+}
+
+
+
+/* All Tasks Page */
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.page-header h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.page-header p {
+  color: #999;
+  font-size: 14px;
+}
+
+/* Add Task Button */
+
+.add-task-btn {
+  background: #7c3aed;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.add-task-btn:hover {
+  background: #6d28d9;
+}
+
+/* Tasks Container */
+
+.tasks-container {
+  background: #181a23;
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid #292b36;
+}
+
+/* Search and Filter */
+
+.tasks-toolbar {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.tasks-toolbar input,
+.tasks-toolbar select {
+  background: #222530;
+  color: #f1f1f5;
+  border: 1px solid #343744;
+  padding: 12px;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+}
+
+.tasks-toolbar input {
+  flex: 1;
+}
+
+.tasks-toolbar input:focus,
+.tasks-toolbar select:focus {
+  border-color: #7c3aed;
+}
+
+.tasks-toolbar input::placeholder {
+  color: #888;
+}
+
+/* Task Count */
+
+.task-count {
+  color: #999;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+/* Tasks List */
+
+.tasks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #222530;
+  border: 1px solid #343744;
+  padding: 18px;
+  border-radius: 9px;
+  transition: 0.2s;
+}
+
+.task-item:hover {
+  border-color: #7c3aed;
+  transform: translateY(-2px);
+}
+
+.task-item h3 {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.task-item p {
+  color: #999;
+  font-size: 13px;
+}
+
+/* Status */
+
+.task-status {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.task-status.pending {
+  background: #422d13;
+  color: #fbbf24;
+}
+
+.task-status.completed {
+  background: #143d2b;
+  color: #4ade80;
+}
+
+/* Edit and Delete Buttons */
+
+.task-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.task-actions button {
+  background: #303342;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.task-actions button:hover {
+  background: #7c3aed;
+}
+
+/* Responsive Design */
+
+@media (max-width: 700px) {
+  .page-header {
+    align-items: flex-start;
+    gap: 15px;
+    flex-direction: column;
+  }
+
+  .tasks-toolbar {
+    flex-direction: column;
+  }
+
+  .task-item {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+
+
+/* Add Task Modal */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.task-modal {
+  background: #181a23;
+  border: 1px solid #343744;
+  padding: 28px;
+  width: 420px;
+  max-width: 90%;
+  border-radius: 14px;
+}
+
+.task-modal h2 {
+  margin-bottom: 8px;
+}
+
+.task-modal p {
+  color: #999;
+  margin-bottom: 24px;
+  font-size: 14px;
+}
+
+.task-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.task-modal label {
+  color: #ddd;
+  font-size: 14px;
+}
+
+.task-modal input,
+.task-modal select {
+  background: #222530;
+  border: 1px solid #343744;
+  color: white;
+  padding: 12px;
+  border-radius: 7px;
+  outline: none;
+}
+
+.task-modal input:focus,
+.task-modal select:focus {
+  border-color: #7c3aed;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.modal-actions button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  color: white;
+  background: #343744;
+}
+
+.modal-actions button[type="submit"] {
+  background: #7c3aed;
+}

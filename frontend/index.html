@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Todo App</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app">
+        <h1 id="main-title">My Todo App</h1>
+        <p class="subtitle">Manage your daily tasks</p>
+
+        <!-- Add Task Form -->
+        <form id="task-form">
+            <input
+                type="text"
+                id="task-input"
+                placeholder="Enter your task title..."
+                required
+            >
+
+            <textarea
+                id="task-description"
+                placeholder="Add task description (optional)"
+                rows="3"
+            ></textarea>
+
+            <select id="task-priority">
+                <option value="low">Low Priority</option>
+                <option value="medium" selected>Medium Priority</option>
+                <option value="high">High Priority</option>
+            </select>
+
+            <input
+                type="text"
+                id="task-category"
+                placeholder="Category (e.g. Study, Work)"
+            >
+
+            <label for="task-due-date">
+                Due Date &amp; Time (optional)
+            </label>
+
+            <input
+                type="datetime-local"
+                id="task-due-date"
+            >
+
+            <button class="add-btn" type="submit">
+                + Add Task
+            </button>
+        </form>
+
+        <!-- Tasks Section -->
+        <h2>My Tasks</h2>
+        <p id="task-count">0 tasks</p>
+
+        <!-- Search Tasks -->
+        <input
+            type="search"
+            id="search-input"
+            placeholder="Search tasks..."
+            aria-label="Search tasks"
+        >
+
+        <ul id="task-list"></ul>
+
+        <p id="empty-message">
+            No tasks yet. Add your first task!
+        </p>
+
+        <!-- Edit Task Form -->
+        <div id="edit-modal" hidden>
+            <h2>Edit Task</h2>
+
+            <form id="edit-task-form">
+                <label for="edit-title">Task Title</label>
+                <input
+                    type="text"
+                    id="edit-title"
+                    placeholder="Enter task title"
+                    required
+                >
+
+                <label for="edit-description">Description</label>
+                <textarea
+                    id="edit-description"
+                    placeholder="Enter description"
+                    rows="3"
+                ></textarea>
+
+                <label for="edit-priority">Priority</label>
+                <select id="edit-priority">
+                    <option value="low">Low Priority</option>
+                    <option value="medium">Medium Priority</option>
+                    <option value="high">High Priority</option>
+                </select>
+
+                <label for="edit-category">Category</label>
+                <input
+                    type="text"
+                    id="edit-category"
+                    placeholder="e.g. Study, Work"
+                >
+
+                <label for="edit-due-date">
+                    Due Date &amp; Time (optional)
+                </label>
+                <input
+                    type="datetime-local"
+                    id="edit-due-date"
+                >
+
+                <button class="add-btn" type="submit">
+                    Save Changes
+                </button>
+
+                <button type="button" id="cancel-edit">
+                    Cancel
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="API.js"></script>
+</body>
+</html>
