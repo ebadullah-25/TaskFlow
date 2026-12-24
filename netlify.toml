@@ -1,0 +1,9 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# The site is the Vite + React app in frontend/react-ui.
+# publish is relative to base. The command installs dependencies itself because
+# not every deploy (e.g. a CLI deploy) installs them in base before building.
+[build]
+  base = "frontend/react-ui"
+  command = "npm ci && npm run build"
+  publish = "dist"
