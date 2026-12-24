@@ -1,15 +1,14 @@
-
 import { useState, useEffect } from 'react';
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "https://ebadullah25.pythonanywhere.com";
 
-function AllTasks() {
+function AllTasks({ defaultFilter = 'All Tasks' }) {
   const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
   const [search, setSearch] = useState('');
-  const [filter, setFilter] = useState('All Tasks');
+  const [filter, setFilter] = useState(defaultFilter);
 
   const [showModal, setShowModal] = useState(false);
   const [editingTaskId, setEditingTaskId] = useState(null);
@@ -24,6 +23,11 @@ function AllTasks() {
   };
 
   const [formData, setFormData] = useState(emptyForm);
+
+  // Jab sidebar se /tasks, /pending ya /completed click ho to filter update kare
+  useEffect(() => {
+    setFilter(defaultFilter);
+  }, [defaultFilter]);
 
   // FETCH ALL TASKS
   async function fetchTasks() {
@@ -198,14 +202,22 @@ function AllTasks() {
     return matchesSearch && matchesFilter;
   });
 
+  // Page Title auto update
+  const pageTitle =
+    filter === 'Pending'
+      ? 'Pending Tasks'
+      : filter === 'Completed'
+        ? 'Completed Tasks'
+        : 'All Tasks';
+
   return (
     <main className="main-content">
 
       {/* PAGE HEADER */}
       <div className="page-header">
         <div>
-          <h1>All Tasks</h1>
-          <p>Manage and organize all your tasks.</p>
+          <h1>{pageTitle}</h1>
+          <p>Manage and organize your tasks.</p>
         </div>
 
         <button
