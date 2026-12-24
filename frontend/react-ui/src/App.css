@@ -101,13 +101,19 @@ body {
 /* Add Task Button */
 .add-task-btn {
   width: 100%;
-  padding: 13px;
-  border: none;
-  border-radius: 9px;
-  background: #7655df;
+  background: #7c3aed;
   color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
   cursor: pointer;
   font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.add-task-btn:hover {
+  background: #6d28d9;
 }
 
 /* Sidebar Footer */
@@ -198,117 +204,7 @@ body {
   margin-bottom: 25px;
 }
 
-.task-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 18px 0;
-  border-bottom: 1px solid #292c3a;
-}
-
-.task-item h3 {
-  color: #E2E4F0;
-  font-size: 14px;
-}
-
-.task-item p {
-  color: #999CAD;
-  font-size: 12px;
-  margin-top: 7px;
-}
-
-.pending {
-  color: #f59e0b;
-  background: #332a19;
-  padding: 7px 12px;
-  border-radius: 7px;
-  font-size: 12px;
-}
-
-.completed {
-  color: #22c55e;
-  background: #193326;
-  padding: 7px 12px;
-  border-radius: 7px;
-  font-size: 12px;
-}
-
-/* Tablet Responsive */
-@media (max-width: 900px) {
-  .stats-container {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .main-content {
-    margin-left: 250px;
-    padding: 25px;
-  }
-}
-
-/* Mobile Responsive */
-@media (max-width: 600px) {
-
-  /* Small Sidebar */
-  .sidebar {
-    width: 70px;
-    padding: 20px 10px;
-  }
-
-  .brand {
-    justify-content: center;
-  }
-
-  .brand h2,
-  .menu-label,
-  .sidebar-bottom p,
-  .add-task-btn {
-    display: none;
-  }
-
-  /* Show all navigation icons */
-  .nav-link {
-    justify-content: center;
-    padding: 15px 5px;
-    font-size: 0;
-  }
-
-  .nav-icon {
-    font-size: 18px;
-  }
-
-  /* Main Content */
-  .main-content {
-    margin-left: 70px;
-    width: calc(100% - 70px);
-    padding: 20px 12px;
-  }
-
-  .main-content h1 {
-    font-size: 24px;
-  }
-
-  /* Stack Cards Vertically */
-  .stats-container {
-    grid-template-columns: 1fr;
-    gap: 15px;
-  }
-
-  .stat-card {
-    width: 100%;
-  }
-
-  /* Recent Tasks */
-  .recent-tasks {
-    padding: 15px;
-  }
-
-  .task-item {
-    gap: 10px;
-  }
-}
-
 /* All Tasks Page */
-
 .page-header {
   display: flex;
   justify-content: space-between;
@@ -326,30 +222,12 @@ body {
   font-size: 14px;
 }
 
-/* Add Task Button */
-
-.add-task-btn {
-  background: #7c3aed;
-  color: white;
-  border: none;
-  padding: 12px 18px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.add-task-btn:hover {
-  background: #6d28d9;
-}
-
 .page-header .add-task-btn {
   width: auto;
   white-space: nowrap;
 }
 
 /* Tasks Container */
-
 .tasks-container {
   background: #181a23;
   padding: 24px;
@@ -358,7 +236,6 @@ body {
 }
 
 /* Search and Filter */
-
 .tasks-toolbar {
   display: flex;
   gap: 15px;
@@ -390,7 +267,6 @@ body {
 }
 
 /* Task Count */
-
 .task-count {
   color: #999;
   font-size: 13px;
@@ -398,7 +274,6 @@ body {
 }
 
 /* Tasks List */
-
 .tasks-list {
   display: flex;
   flex-direction: column;
@@ -422,16 +297,32 @@ body {
 }
 
 .task-item h3 {
+  color: #E2E4F0;
   font-size: 15px;
   margin-bottom: 6px;
 }
 
 .task-item p {
-  color: #999;
+  color: #999CAD;
   font-size: 13px;
 }
 
-/* Status */
+/* Status Badges */
+.pending {
+  color: #f59e0b;
+  background: #332a19;
+  padding: 7px 12px;
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+.completed {
+  color: #22c55e;
+  background: #193326;
+  padding: 7px 12px;
+  border-radius: 7px;
+  font-size: 12px;
+}
 
 .task-status {
   padding: 6px 12px;
@@ -451,7 +342,6 @@ body {
 }
 
 /* Edit and Delete Buttons */
-
 .task-actions {
   display: flex;
   gap: 8px;
@@ -470,27 +360,7 @@ body {
   background: #7c3aed;
 }
 
-/* Responsive Design */
-
-@media (max-width: 700px) {
-  .page-header {
-    align-items: flex-start;
-    gap: 15px;
-    flex-direction: column;
-  }
-
-  .tasks-toolbar {
-    flex-direction: column;
-  }
-
-  .task-item {
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-}
-
 /* Add Task Modal */
-
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -566,4 +436,123 @@ body {
 
 .modal-actions button[type="submit"] {
   background: #7c3aed;
+}
+
+/* Tablet Responsive */
+@media (max-width: 900px) {
+  .stats-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .main-content {
+    margin-left: 250px;
+    padding: 25px;
+  }
+}
+
+/* Medium / Small Screen Header & Toolbar */
+@media (max-width: 700px) {
+  .page-header {
+    align-items: flex-start;
+    gap: 15px;
+    flex-direction: column;
+  }
+
+  .tasks-toolbar {
+    flex-direction: column;
+  }
+
+  .task-item {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+  /* Small Sidebar */
+  .sidebar {
+    width: 70px;
+    padding: 20px 10px;
+  }
+
+  .brand {
+    justify-content: center;
+    margin-bottom: 30px;
+  }
+
+  .brand h2,
+  .menu-label,
+  .sidebar-bottom p {
+    display: none;
+  }
+
+  /* Sidebar Add Task Button as '+' icon on mobile */
+  .sidebar .add-task-btn {
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    font-size: 0;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+  }
+
+  .sidebar .add-task-btn::before {
+    content: "+";
+    font-size: 24px;
+    font-weight: bold;
+    line-height: 1;
+  }
+
+  /* Page Header Add Task Button visible & full-width on mobile */
+  .page-header .add-task-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+  }
+
+  /* Show all navigation icons */
+  .nav-link {
+    justify-content: center;
+    padding: 15px 5px;
+    font-size: 0;
+  }
+
+  .nav-icon {
+    font-size: 18px;
+  }
+
+  /* Main Content */
+  .main-content {
+    margin-left: 70px;
+    width: calc(100% - 70px);
+    padding: 20px 12px;
+  }
+
+  .main-content h1 {
+    font-size: 24px;
+  }
+
+  /* Stack Cards Vertically */
+  .stats-container {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .stat-card {
+    width: 100%;
+  }
+
+  /* Recent Tasks */
+  .recent-tasks {
+    padding: 15px;
+  }
+
+  .task-item {
+    gap: 10px;
+  }
 }
